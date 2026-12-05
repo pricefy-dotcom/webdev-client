@@ -4,13 +4,22 @@ import { usePathname } from "next/navigation";
 import { useAccountContext } from "./AccountContext";
 import "../kambaz.css";
 
-const LABELS = { signin: "Signin", signup: "Signup", profile: "Profile" } as const;
+const LABELS = {
+  signin: "Signin",
+  signup: "Signup",
+  profile: "Profile",
+  users: "Users",
+} as const;
 
 export default function AccountNavigation() {
   const { currentUser } = useAccountContext();
-  const links = currentUser
-    ? (["profile"] as const)
-    : (["signin", "signup"] as const);
+  const links: (keyof typeof LABELS)[] = currentUser
+    ? ["profile"]
+    : ["signin", "signup"];
+  // 6.2.6.2: only administrators see the Users screen
+  if (currentUser?.role === "ADMIN") {
+    links.push("users");
+  }
   const pathname = usePathname() ?? "";
   return (
     <div id="wd-account-navigation" className="wd list-group rounded-none text-lg">

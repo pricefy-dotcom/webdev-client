@@ -9,8 +9,8 @@ export default function Module({ module }: { module: CourseModule }) {
   const onUpdateModule = async (module: CourseModule) => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { editing, ...moduleToSave } = module;
-    const saved = await client.updateModule(moduleToSave);
-    updateModule({ ...saved, editing: false });
+    await client.updateModule(moduleToSave);
+    updateModule({ ...module, editing: false });
   };
   return (
     <li className="wd-module mb-5 overflow-hidden border border-neutral-400 p-0 text-xl">

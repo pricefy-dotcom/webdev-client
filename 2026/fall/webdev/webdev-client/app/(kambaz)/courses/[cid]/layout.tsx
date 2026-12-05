@@ -32,9 +32,11 @@ export default function CoursesLayout({
       (e) => e.user === currentUser?._id && e.course === courseId,
     ),
   );
+  const enrollmentsLoaded = useEnrollmentsStore((state) => state.loaded);
   // Only signed-in users are limited to their enrolled courses;
   // visitors who are not signed in can open every course.
-  const blocked = !!currentUser && !isEnrolled;
+  // Wait until enrollments have loaded so a page refresh doesn't redirect.
+  const blocked = !!currentUser && enrollmentsLoaded && !isEnrolled;
   useEffect(() => {
     if (blocked) {
       router.push("/dashboard");

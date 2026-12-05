@@ -17,11 +17,11 @@ export const useEnrollmentsStore = create<EnrollmentsStore>((set) => ({
     set({ enrollments, loaded: true });
   },
   enroll: async (userId, courseId) => {
-    const enrollment = await client.enrollUserInCourse(userId, courseId);
+    const enrollment = await client.enrollIntoCourse(userId, courseId);
     set((state) => ({ enrollments: [...state.enrollments, enrollment] }));
   },
   unenroll: async (userId, courseId) => {
-    await client.unenrollUserFromCourse(userId, courseId);
+    await client.unenrollFromCourse(userId, courseId);
     set((state) => ({
       enrollments: state.enrollments.filter(
         (e) => !(e.user === userId && e.course === courseId),

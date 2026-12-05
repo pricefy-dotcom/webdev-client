@@ -13,8 +13,8 @@ import * as client from "../../client";
 
 function assignmentDetails(a: Assignment) {
   const parts = ["Multiple Modules"];
-  if (a.available) parts.push(`Not available until ${a.available}`);
-  if (a.due) parts.push(`Due ${a.due}`);
+  if (a.available) parts.push(`Not available until ${a.available.slice(0, 10)}`);
+  if (a.due) parts.push(`Due ${a.due.slice(0, 10)}`);
   parts.push(`${a.points} pts`);
   return parts.join(" | ");
 }

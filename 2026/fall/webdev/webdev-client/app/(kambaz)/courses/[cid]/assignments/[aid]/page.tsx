@@ -48,8 +48,9 @@ export default function AssignmentEditor() {
       const newAssignment = await client.createAssignmentForCourse(cid, assignment);
       addAssignment(newAssignment);
     } else {
-      const saved = await client.updateAssignment({ ...assignment, _id: existing._id });
-      updateAssignment(saved);
+      const updated = { ...assignment, _id: existing._id };
+      await client.updateAssignment(updated);
+      updateAssignment(updated);
     }
     router.push(listUrl);
   };
@@ -168,7 +169,7 @@ export default function AssignmentEditor() {
               <input
                 type="date"
                 id="wd-due-date"
-                value={assignment.due}
+                value={assignment.due?.slice(0, 10) ?? ""}
                 onChange={(e) =>
                   setAssignment({ ...assignment, due: e.target.value })
                 }
@@ -183,7 +184,7 @@ export default function AssignmentEditor() {
                 <input
                   type="date"
                   id="wd-available-from"
-                  value={assignment.available}
+                  value={assignment.available?.slice(0, 10) ?? ""}
                   onChange={(e) =>
                     setAssignment({ ...assignment, available: e.target.value })
                   }
@@ -197,7 +198,7 @@ export default function AssignmentEditor() {
                 <input
                   type="date"
                   id="wd-available-until"
-                  value={assignment.until ?? ""}
+                  value={assignment.until?.slice(0, 10) ?? ""}
                   onChange={(e) =>
                     setAssignment({ ...assignment, until: e.target.value })
                   }

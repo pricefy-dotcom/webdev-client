@@ -19,6 +19,7 @@ export default function Dashboard() {
   const enrollments = useEnrollmentsStore((state) => state.enrollments);
   const enroll = useEnrollmentsStore((state) => state.enroll);
   const unenroll = useEnrollmentsStore((state) => state.unenroll);
+  const loadEnrollments = useEnrollmentsStore((state) => state.loadEnrollments);
   const [showAllCourses, setShowAllCourses] = useState(false);
   const isEnrolled = (courseId: string) =>
     !!currentUser &&
@@ -47,13 +48,22 @@ export default function Dashboard() {
     const { _id, ...newCourseFields } = course;
     const newCourse = await client.createCourse(newCourseFields);
     addCourse(newCourse);
-    if (currentUser) {
-      enroll(currentUser._id, newCourse._id);
-    }
+    // The server already enrolled you (6.4.3), so just reload enrollments
+    await loadEnrollments();
   };
+  // 6.4.1.4: the server replies with a status, so update the store with our copy
   const onUpdateCourse = async () => {
-    const updated = await client.updateCourse(course);
-    updateCourse(updated);
+    await client.updateCourse(course);
+    updateCourse(course);
+  };
+  // 6.4.3.4: enroll / unenroll, then reload the course list
+  const onToggleEnrollment = async (userId: string, courseId: string) => {
+    if (isEnrolled(courseId)) {
+      await unenroll(userId, courseId);
+    } else {
+      await enroll(userId, courseId);
+    }
+    await loadCourses();
   };
 
   return (
@@ -115,7 +125,7 @@ export default function Dashboard() {
       <input
         type="date"
         className="mb-3 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
-        value={course.startDate}
+        value={course.startDate?.slice(0, 10) ?? ""}
         onChange={(e) => setCourse({ ...course, startDate: e.target.value })}
         id="wd-course-start-date"
       />
@@ -134,10 +144,7 @@ export default function Dashboard() {
             enrolled={isEnrolled(c._id)}
             onToggleEnrollment={
               currentUser
-                ? () =>
-                    isEnrolled(c._id)
-                      ? unenroll(currentUser._id, c._id)
-                      : enroll(currentUser._id, c._id)
+                ? () => onToggleEnrollment(currentUser._id, c._id)
                 : undefined
             }
           />

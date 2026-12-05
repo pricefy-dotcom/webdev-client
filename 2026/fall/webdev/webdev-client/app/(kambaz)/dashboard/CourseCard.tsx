@@ -67,6 +67,7 @@ export default function CourseCard({
           {onToggleEnrollment && (
             <button
               type="button"
+              id="wd-enrollment-click"
               className={`mt-2 block w-full rounded px-3 py-1.5 text-sm font-medium text-white ${
                 enrolled ? "bg-red-600" : "bg-green-600"
               }`}
