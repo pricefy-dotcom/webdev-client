@@ -2,7 +2,6 @@
 import { useState } from "react";
 import * as client from "./client";
 
-// 6.2.2: can the Express server reach MongoDB?
 export default function ConnectionStatus() {
   const [status, setStatus] = useState<any>(null);
   const [error, setError] = useState("");
@@ -26,10 +25,15 @@ export default function ConnectionStatus() {
       >
         Read connection status
       </button>
-      {status && (
-        <p id="wd-connection-status">
-          Status: <b>{status.status}</b> (database: {status.database})
-        </p>
+            {status && (
+        <div id="wd-connection-status">
+          <p>
+            Mongo: <b>{String(status.mongo)}</b> — {status.status} (database:{" "}
+            {status.database})
+          </p>
+          <p>DATABASE_CONNECTION_STRING: {status.databaseConnectionString}</p>
+          {status.note && <p className="text-red-700">{status.note}</p>}
+        </div>
       )}
       {error && <p className="text-red-700">{error}</p>}
       <hr className="my-3" />

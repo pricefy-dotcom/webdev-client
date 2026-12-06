@@ -2,7 +2,6 @@
 import { useState } from "react";
 import * as client from "./client";
 
-// 6.2.5: the same CRUD verbs as Kambaz, on a small todos collection
 export default function Lab6Todos() {
   const [todos, setTodos] = useState<any[]>([]);
   const [title, setTitle] = useState("");
