@@ -34,7 +34,7 @@ export default function Assignments() {
     (state) => state.deleteAssignment,
   );
   const { currentUser } = useAccountContext();
-  const isFaculty = currentUser?.role === "FACULTY";
+  const isFaculty = currentUser?.role === "FACULTY" || currentUser?.role === "ADMIN";
   // Delete on the server, then remove from the store
   const confirmDelete = async (aid: string) => {
     if (window.confirm("Are you sure you want to remove this assignment?")) {

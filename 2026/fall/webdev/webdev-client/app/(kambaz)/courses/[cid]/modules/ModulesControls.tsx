@@ -1,5 +1,8 @@
 import ModuleEditor from "./ModuleEditor";
+import { useAccountContext } from "../../../account/AccountContext";
 export default function ModulesControls() {
+  const { currentUser } = useAccountContext();
+  const isFaculty = currentUser?.role === "FACULTY" || currentUser?.role === "ADMIN";
   return (
     <div id="wd-modules-controls" className="mb-3 flex flex-wrap items-center gap-2">
       <button
@@ -21,7 +24,7 @@ export default function ModulesControls() {
         <option value="publish-all">Publish All</option>
         <option value="unpublish-all">Unpublish All</option>
       </select>
-      <ModuleEditor />
+      {isFaculty && <ModuleEditor />}
     </div>
   );
 }

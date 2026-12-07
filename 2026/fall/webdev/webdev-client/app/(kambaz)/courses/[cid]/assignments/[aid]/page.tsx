@@ -27,7 +27,7 @@ export default function AssignmentEditor() {
     (state) => state.updateAssignment,
   );
   const { currentUser } = useAccountContext();
-  const isFaculty = currentUser?.role === "FACULTY";
+  const isFaculty = currentUser?.role === "FACULTY" || currentUser?.role === "ADMIN";
   const isNew = !existing;
   const [assignment, setAssignment] = useState<Omit<Assignment, "_id">>(
     () => existing ?? { ...emptyAssignment, course: cid },

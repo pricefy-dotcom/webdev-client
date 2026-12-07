@@ -6,11 +6,13 @@ import * as client from "../courses/client";
 export default function CourseCard({
   course,
   onEdit,
+  canEdit,
   enrolled,
   onToggleEnrollment,
 }: {
   course: Course;
   onEdit: () => void;
+  canEdit?: boolean;
   enrolled?: boolean;
   onToggleEnrollment?: () => void;
 }) {
@@ -41,29 +43,33 @@ export default function CourseCard({
           >
             Go
           </button>
-          <button
-            type="button"
-            id="wd-edit-course-click"
-            className="ms-2 inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
-            onClick={(event) => {
-              event.preventDefault();
-              onEdit();
-            }}
-          >
-            Edit
-          </button>
-          <button
-            type="button"
-            id="wd-delete-course-click"
-            className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
-            onClick={async (event) => {
-              event.preventDefault();
-              await client.deleteCourse(course._id);
-              deleteCourse(course._id);
-            }}
-          >
-            Delete
-          </button>
+          {canEdit && (
+            <>
+              <button
+                type="button"
+                id="wd-edit-course-click"
+                className="ms-2 inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onEdit();
+                }}
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                id="wd-delete-course-click"
+                className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
+                onClick={async (event) => {
+                  event.preventDefault();
+                  await client.deleteCourse(course._id);
+                  deleteCourse(course._id);
+                }}
+              >
+                Delete
+              </button>
+            </>
+          )}
           {onToggleEnrollment && (
             <button
               type="button"
